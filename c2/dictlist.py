@@ -1,6 +1,7 @@
 courseCodes = []
 courseNames = []
 dictionary = {} #use dictionary to match the lists
+stddic = {}
 loop = "Y"
 # Need to create a list for:
 # Course Code
@@ -8,7 +9,7 @@ loop = "Y"
 
 def appLoop(loop, courseCodes, courseNames, dictionary):
     while loop == "Y":
-        userInput = int(input("What would you like to do?:\n\n0. To leave, Enter 0.\n1. To add a new course, Enter 1.\n2. To remove an existing course, Enter 2.\n3. To add a student, Enter 3.\n4. To remove a student, Enter 4.\n5. To save the data, and quit, Enter 5.\n6. To view the entire list of students and faculties, Enter 6.\n7. To find a student by last name, Enter 7.\n\nEntered: "))
+        userInput = int(input("What would you like to do?:\n\n0. To leave, Enter 0.\n1. To add a new course, Enter 1.\n2. To remove an existing course, Enter 2.\n3. To add a student, Enter 3.\n4. To remove a student, Enter 4.\n\nEntered: "))
 
         if userInput == 0:
             #Adding a course to the list
@@ -34,15 +35,13 @@ def appLoop(loop, courseCodes, courseNames, dictionary):
                 pass
         elif userInput == 3:
             #Adding a student.
-            pass
-        elif userInput == 4:
-            pass
-        elif userInput == 5:
-            pass
-        elif userInput == 6:
-            print()
-        elif userInput == 7:
-            pass
+            studentName = str(input("Enter the student name: "))
+            studentId = str(input("Enter the student ID: "))
+            stddic[studentId] = studentName
+            toAdd = str(input("Where would you like to add the student to? (Enter course code)"))
+            if toAdd in courseCodes:
+                dictionary[toAdd] = stddic
+                print(dictionary)
 
         courseCodes.sort()
         courseNames.sort()
